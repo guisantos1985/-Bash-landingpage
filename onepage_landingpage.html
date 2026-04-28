@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criação do meu site</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f524;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0d6efd, #0a58ca);
+      color: rgba(255, 255, 255, 0.648);
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8em;
+    }
+
+    header p {
+      margin: 15px 0;
+      font-size: 1.2em;
+    }
+
+    .btn {
+      background: #eeff07;
+      color: black;
+      padding: 15px 25px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      display: inline-block;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 260px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* ANIMAÇÃO */
+    .hidden {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      font-size: 24px;
+      padding: 15px;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <header class="hidden">
+    <h1>O SITE DA SUA EMPRESA EM POUCOS CLIKS</h1>
+    <p>Landing pages modernas para atrair mais clientes</p>
+    <a class="btn" href="https://wa.me/5531983962922">Quero meu site</a>
+  </header>
+
+  <!-- BENEFÍCIOS -->
+  <section class="hidden">
+    <h2>Por que escolher meu serviço?</h2>
+
+    <div class="cards">
+      <div class="card hidden">
+        <h3>Rápido</h3>
+        <p>Seu site pronto em poucos dias</p>
+      </div>
+
+      <div class="card hidden">
+        <h3>Responsivo</h3>
+        <p>Funciona perfeitamente em celular</p>
+      </div>
+
+      <div class="card hidden">
+        <h3>Profissional</h3>
+        <p>Design moderno que gera resultados</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contato" class="hidden">
+    <h2>Pronto para começar?</h2>
+    <p>Entre em contato agora mesmo</p>
+    <a class="btn" href="https://wa.me/5531983962922">Falar no WhatsApp</a>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <p>© 2026 - Seu Nome</p>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE -->
+  <a href="https://wa.me/5531983962922" class="whatsapp">💬</a>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const elements = document.querySelectorAll('.hidden');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    elements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
